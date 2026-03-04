@@ -1,0 +1,216 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;700&display=swap');
+
+:root {
+  --p3d-mx: 0;
+  --p3d-my: 0;
+  --p3d-surface: #ffffff;
+  --p3d-line: rgba(15, 23, 42, 0.12);
+  --p3d-shadow: 0 18px 32px rgba(15, 23, 42, 0.14), 0 4px 10px rgba(30, 58, 138, 0.1);
+  --p3d-shadow-soft: 0 10px 20px rgba(15, 23, 42, 0.08);
+  --p3d-glow: linear-gradient(145deg, rgba(59, 130, 246, 0.11), rgba(16, 185, 129, 0.08));
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  min-height: 100%;
+}
+
+body {
+  font-family: 'Outfit', 'Space Grotesk', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background:
+    radial-gradient(circle at 12% 0%, rgba(30, 64, 175, 0.16), transparent 38%),
+    radial-gradient(circle at 100% 100%, rgba(6, 182, 212, 0.12), transparent 36%),
+    linear-gradient(180deg, #f8fbff 0%, #eff3f9 100%);
+  color: #0f172a;
+}
+
+body::before,
+body::after {
+  content: '';
+  position: fixed;
+  border-radius: 999px;
+  pointer-events: none;
+  z-index: -1;
+  filter: blur(20px);
+}
+
+body::before {
+  width: 220px;
+  height: 220px;
+  top: -80px;
+  right: 12%;
+  background: rgba(16, 185, 129, 0.14);
+}
+
+body::after {
+  width: 280px;
+  height: 280px;
+  bottom: -120px;
+  left: 8%;
+  background: rgba(59, 130, 246, 0.18);
+}
+
+.v-application,
+.v-application__wrap {
+  transform-style: preserve-3d;
+  perspective: 1400px;
+  perspective-origin: 50% 25%;
+  background: transparent !important;
+}
+
+.v-main {
+  background: transparent !important;
+}
+
+.v-navigation-drawer,
+.v-app-bar,
+.v-card,
+.v-sheet,
+.v-dialog > .v-overlay__content > .v-card,
+.v-menu > .v-overlay__content,
+.ticket-preview,
+.ticket,
+.v-table,
+.v-data-table,
+.v-expansion-panel {
+  transform-style: preserve-3d;
+  border: 1px solid var(--p3d-line);
+  box-shadow: var(--p3d-shadow-soft);
+  transition:
+    transform 280ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 280ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    border-color 240ms ease;
+}
+
+.v-card,
+.v-sheet,
+.ticket-preview,
+.ticket,
+.v-dialog > .v-overlay__content > .v-card,
+.v-menu > .v-overlay__content {
+  background-image: var(--p3d-glow);
+  background-color: var(--p3d-surface);
+}
+
+.v-app-bar {
+  backdrop-filter: blur(10px);
+  background: linear-gradient(140deg, rgba(255, 255, 255, 0.96), rgba(246, 250, 255, 0.9)) !important;
+  transform: translateZ(16px);
+  box-shadow: 0 12px 24px rgba(2, 6, 23, 0.1);
+}
+
+.v-navigation-drawer {
+  transform: translateZ(20px) rotateY(1.6deg);
+  box-shadow: 10px 0 30px rgba(2, 6, 23, 0.25);
+}
+
+.v-btn {
+  transform-style: preserve-3d;
+  box-shadow: 0 8px 18px rgba(30, 64, 175, 0.2);
+  transition:
+    transform 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.v-list-item {
+  transition:
+    transform 220ms ease,
+    background-color 220ms ease;
+}
+
+.v-table .v-table__wrapper tbody tr,
+.v-data-table .v-table__wrapper tbody tr {
+  transition: transform 180ms ease, background-color 180ms ease;
+}
+
+.v-chip,
+.v-badge__badge {
+  box-shadow: 0 6px 12px rgba(2, 6, 23, 0.16);
+}
+
+/* Clases de utilidad */
+.text-montesoft-primary { color: #1e3a8a !important; }
+.text-montesoft-accent { color: #dc2626 !important; }
+.bg-montesoft-primary { background-color: #1e3a8a !important; }
+.bg-montesoft-accent { background-color: #dc2626 !important; }
+
+/* Toast custom */
+.Vue-Toastification__toast--success {
+  background-color: #10b981 !important;
+}
+.Vue-Toastification__toast--error {
+  background-color: #ef4444 !important;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .v-btn:hover {
+    transform:
+      translateY(-3px)
+      rotateX(calc((var(--p3d-my) * -0.9deg) + 1.5deg))
+      rotateY(calc((var(--p3d-mx) * 0.9deg) - 1.5deg))
+      translateZ(8px);
+    box-shadow: 0 14px 24px rgba(30, 64, 175, 0.3);
+  }
+
+  .v-list-item:hover {
+    transform: translateX(3px) translateZ(5px);
+  }
+
+  .v-card:hover,
+  .v-sheet:hover,
+  .ticket-preview:hover,
+  .ticket:hover,
+  .v-table:hover,
+  .v-data-table:hover,
+  .v-dialog > .v-overlay__content > .v-card:hover {
+    border-color: rgba(59, 130, 246, 0.32);
+    transform:
+      translateY(-4px)
+      rotateX(calc((var(--p3d-my) * -0.7deg) + 1.3deg))
+      rotateY(calc((var(--p3d-mx) * 0.7deg) - 1.3deg))
+      translateZ(10px);
+    box-shadow: var(--p3d-shadow);
+  }
+
+  .v-table .v-table__wrapper tbody tr:hover,
+  .v-data-table .v-table__wrapper tbody tr:hover {
+    background: rgba(59, 130, 246, 0.08) !important;
+    transform: translateZ(6px);
+  }
+}
+
+@media (max-width: 960px), (hover: none), (pointer: coarse) {
+  .v-navigation-drawer {
+    transform: none;
+  }
+
+  .v-card:hover,
+  .v-sheet:hover,
+  .ticket-preview:hover,
+  .ticket:hover,
+  .v-table:hover,
+  .v-data-table:hover,
+  .v-dialog > .v-overlay__content > .v-card:hover,
+  .v-btn:hover {
+    transform: none;
+    box-shadow: var(--p3d-shadow-soft);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

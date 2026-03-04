@@ -1,0 +1,3 @@
+# Favicon
+Agrega tu favicon.ico en la carpeta public/
+Para generarlo, puedes usar https://realfavicongenerator.net/

@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tarifa y Ticket - Parqueadero</title>
+    <style>
+      :root {
+        --bg: #3c558a;
+        --card: #ffffff;
+        --text: #1f2937;
+        --muted: #6b7280;
+        --accent: #0f172a;
+        --line: #e5e7eb;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        font-family: "Courier New", Courier, monospace;
+        background: var(--bg);
+        color: var(--text);
+      }
+
+      .wrap {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 32px 16px;
+      }
+
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(260px, 1fr));
+        gap: 24px;
+        width: min(860px, 100%);
+      }
+
+      .ticket {
+        background: var(--card);
+        border-radius: 8px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        padding: 20px 22px;
+      }
+
+      .header {
+        display: grid;
+        grid-template-columns: 64px 1fr;
+        gap: 12px;
+        align-items: center;
+        margin-bottom: 10px;
+      }
+
+      .logo {
+        width: 64px;
+        height: 64px;
+        border-radius: 6px;
+        background: #111827;
+        color: #fff;
+        display: grid;
+        place-items: center;
+        font-size: 28px;
+        font-weight: bold;
+      }
+
+      .company {
+        font-size: 12px;
+        line-height: 1.3;
+      }
+
+      .company strong {
+        display: block;
+        font-size: 14px;
+        letter-spacing: 0.4px;
+      }
+
+      .title {
+        text-align: center;
+        font-size: 14px;
+        font-weight: bold;
+        letter-spacing: 1px;
+        margin: 10px 0 6px;
+      }
+
+      .rule {
+        border-top: 1px dashed var(--line);
+        margin: 10px 0;
+      }
+
+      .row {
+        display: flex;
+        justify-content: space-between;
+        font-size: 12px;
+        margin: 4px 0;
+      }
+
+      .row strong {
+        font-weight: bold;
+      }
+
+      .big {
+        text-align: center;
+        font-size: 18px;
+        font-weight: bold;
+        margin: 8px 0;
+      }
+
+      .barcode {
+        height: 46px;
+        background:
+          repeating-linear-gradient(
+            90deg,
+            #111 0,
+            #111 2px,
+            #fff 2px,
+            #fff 4px
+          );
+        margin: 12px 0 4px;
+      }
+
+      .footer {
+        text-align: center;
+        font-size: 11px;
+        color: var(--muted);
+      }
+
+      .badge {
+        display: inline-block;
+        font-size: 11px;
+        border: 1px solid var(--line);
+        padding: 2px 6px;
+        border-radius: 4px;
+        margin-top: 6px;
+      }
+
+      @media (max-width: 700px) {
+        .cards { grid-template-columns: 1fr; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="cards">
+        <!-- Card 1: Calcular tarifa por placa -->
+        <div class="ticket">
+          <div class="header">
+            <div class="logo">P</div>
+            <div class="company">
+              <strong>Parqueadero El Seguro</strong>
+              NIT: 900123456-7<br />
+              Direccion: Calle 123 #45-67<br />
+              Telefono: +57 300 1234567<br />
+              Email: info@parqueadero.com
+            </div>
+          </div>
+
+          <div class="title">CALCULAR TARIFA POR PLACA</div>
+          <div class="rule"></div>
+
+          <div class="row"><span>Placa</span><strong>JEN991</strong></div>
+          <div class="row"><span>Tipo vehiculo</span><strong>MOTO</strong></div>
+          <div class="row"><span>Tarifa hora</span><strong>$ 2.000</strong></div>
+          <div class="row"><span>Tiempo</span><strong>1 h 00 min</strong></div>
+
+          <div class="rule"></div>
+          <div class="big">TOTAL: $ 2.000</div>
+          <div class="row"><span>Estado</span><strong>FINALIZADO</strong></div>
+          <div class="badge">Cliente preferencial: NO</div>
+
+          <div class="barcode"></div>
+          <div class="footer">Gracias por su visita</div>
+        </div>
+
+        <!-- Card 2: Ticket / Recibo -->
+        <div class="ticket">
+          <div class="header">
+            <div class="logo">P</div>
+            <div class="company">
+              <strong>Parqueadero El Seguro</strong>
+              NIT: 900123456-7<br />
+              Direccion: Calle 123 #45-67<br />
+              Telefono: +57 300 1234567<br />
+              Email: info@parqueadero.com
+            </div>
+          </div>
+
+          <div class="title">TICKET DE PARQUEO</div>
+          <div class="rule"></div>
+
+          <div class="row"><span>Ticket</span><strong>T-000001</strong></div>
+          <div class="row"><span>Placa</span><strong>JEN991</strong></div>
+          <div class="row"><span>Entrada</span><strong>25/02/2026 6:00 PM</strong></div>
+          <div class="row"><span>Salida</span><strong>25/02/2026 7:00 PM</strong></div>
+          <div class="row"><span>Puesto</span><strong>M-20</strong></div>
+
+          <div class="rule"></div>
+          <div class="big">PAGADO: $ 2.000</div>
+          <div class="badge">Cliente preferencial: NO</div>
+
+          <div class="barcode"></div>
+          <div class="footer">Conserve este ticket</div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
